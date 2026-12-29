@@ -12,7 +12,7 @@ Orca 1.4.326 的公开插件 API 只能新增右栏标签，`sidebarCards` 尚�
 
 ### 下载 ZIP
 
-1. 从 GitHub Releases 下载 `git-timeline-1.0.0.zip` 和 `SHA256SUMS`。在下载目录用 PowerShell 运行 `Get-FileHash .\git-timeline-1.0.0.zip -Algorithm SHA256` 比对摘要，或使用 `sha256sum -c SHA256SUMS`。解压并进入包含 `orca-plugin.json` 的目录。
+1. 从 [GitHub Releases](https://github.com/CatAnnn/orca-git-timeline/releases/tag/v1.0.1) 下载 `git-timeline-1.0.1.zip` 和 `SHA256SUMS`。在下载目录用 PowerShell 运行 `Get-FileHash .\git-timeline-1.0.1.zip -Algorithm SHA256` 比对摘要，或使用 `sha256sum -c SHA256SUMS`。解压并进入包含 `orca-plugin.json` 的目录。
 2. 先检查清单、代码和授权，再从该目录执行下列命令。
 
 ```sh
@@ -23,17 +23,17 @@ orca plugin install . --json
 
 ### 从版本标签安装
 
-也可以将 `OWNER` 替换为 GitHub 仓库所有者，使用以下命令直接安装。选择一种安装方式即可。
+也可以从发布者 CatAnnn 的 GitHub 仓库直接安装。两种安装方式任选一种即可。
 
 ```sh
-orca plugin install OWNER/orca-git-timeline@v1.0.0 --json
+orca plugin install CatAnnn/orca-git-timeline@v1.0.1 --json
 ```
 
 ### 授权与核对
 
 如果出现 `approval_required`，确认来源、内容和权限可信后，由本人执行该次输出的 `error.data.command`。文件发生变化后请重新核对授权。若插件系统关闭，请自行决定是否在 Settings → Plugins 启用。
 
-用 `orca plugin list --json` 确认版本为 1.0.0。打开本机 Git 工作区，点击右侧栏 Git Timeline 图标。也可用 `orca plugin open local.git-timeline --panel git-timeline --json` 打开从 ZIP 安装的本地版。用 `git log -1 --oneline` 核对当前提交。普通父目录不会自动扫描子仓库，请选择目标仓库或其内部目录。
+用 `orca plugin list --json` 确认版本为 1.0.1。打开本机 Git 工作区，点击右侧栏 Git Timeline 图标。用 `git log -1 --oneline` 核对当前提交。普通父目录不会自动扫描子仓库，请选择目标仓库或其内部目录。
 
 ## 操作
 
@@ -60,9 +60,13 @@ npm run typecheck
 npm test
 npm run preview
 npm run package
-orca plugin validate dist/git-timeline-1.0.0 --json
-orca plugin check dist/git-timeline-1.0.0 --json
-orca plugin inspect dist/git-timeline-1.0.0 --json
+orca plugin validate dist/git-timeline-1.0.1 --json
+orca plugin check dist/git-timeline-1.0.1 --json
+orca plugin inspect dist/git-timeline-1.0.1 --json
 ```
 
-测试仅在临时合成仓库中构造提交和工作树。离线预览以模拟的 Orca 上下文连接真实 worker 和 HTML 面板，在 `preview/` 生成截图。Orca 的 `plugin check` 不实际渲染 HTML 面板，预览不能替代授权后在 Orca 内的验证。安装目录和压缩包位于 `dist/`，按白名单只包含清单、说明和运行所需源码。
+测试仅在临时合成仓库中构造提交和工作树。离线预览以模拟的 Orca 上下文连接真实 worker 和 HTML 面板，在 `preview/` 生成截图。Orca 的 `plugin check` 不实际渲染 HTML 面板，预览不能替代授权后在 Orca 内的验证。安装目录和压缩包位于 `dist/`，按白名单只包含清单、说明、许可证和运行所需源码。
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)。Copyright (c) 2026 CatAnnn。

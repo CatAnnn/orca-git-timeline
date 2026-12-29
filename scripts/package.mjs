@@ -1,13 +1,20 @@
-import { copyFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { basename, join, resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 
-const { id, version } = JSON.parse(readFileSync('orca-plugin.json', 'utf8'))
+const { id, version, publisher, license } = JSON.parse(readFileSync('orca-plugin.json', 'utf8'))
+const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
+const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'))
 if (id !== 'git-timeline' || !/^\d+\.\d+\.\d+$/.test(version))
   throw Error('Expected a stable Git Timeline release')
+if (publisher !== 'catannn' || license !== 'MIT' || pkg.license !== license ||
+    lock.packages[''].license !== license || pkg.version !== version ||
+    lock.version !== version || lock.packages[''].version !== version)
+  throw Error('Inconsistent publisher, version or license')
 const folder = resolve('dist', id + '-' + version)
 const files = [
+  'LICENSE',
   'README.md',
   'orca-plugin.json',
   'src/panel.ts',
@@ -31,4 +38,6 @@ for (const file of files) {
   const content = execFileSync('tar', ['-xOf', archive, file])
   if (!content.equals(readFileSync(file))) throw Error('Archive mismatch: ' + file)
 }
-console.log(folder, archive, createHash('sha256').update(zip).digest('hex'))
+const digest = createHash('sha256').update(zip).digest('hex')
+writeFileSync(resolve('dist', 'SHA256SUMS'), digest + '  ' + basename(archive) + '\n')
+console.log(folder, archive, digest)
