@@ -1,0 +1,21 @@
+{
+  "manifestVersion": 2,
+  "id": "git-timeline",
+  "name": "Git Timeline",
+  "version": "1.0.0",
+  "description": "只读 Git 提交图、分支与工作区更改。Browse history, merges, refs and changed files in the sidebar.",
+  "engines": { "orca": ">=1.4.326" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [{
+      "id": "git-timeline",
+      "title": "Git Timeline",
+      "icon": { "path": "M6 3a3 3 0 1 0 0 6 3 3 0 1 0 0-6M6 9v6M6 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6M9 18h3a6 6 0 0 0 6-6V9M18 3a3 3 0 1 0 0 6 3 3 0 1 0 0-6" },
+      "ui": "html",
+      "entry": "src/panel.ts"
+    }]
+  },
+  "capabilities": [{ "kind": "workspace:read" }]
+}
