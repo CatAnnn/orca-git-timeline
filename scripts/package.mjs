@@ -3,7 +3,7 @@ import { basename, join, resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 
-const { id, version, publisher, license } = JSON.parse(readFileSync('orca-plugin.json', 'utf8'))
+const { id, version, publisher, license, cover, screenshots } = JSON.parse(readFileSync('orca-plugin.json', 'utf8'))
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'))
 const lock = JSON.parse(readFileSync('package-lock.json', 'utf8'))
 if (id !== 'git-timeline' || !/^\d+\.\d+\.\d+$/.test(version))
@@ -13,7 +13,13 @@ if (publisher !== 'catannn' || license !== 'MIT' || pkg.license !== license ||
     lock.version !== version || lock.packages[''].version !== version)
   throw Error('Inconsistent publisher, version or license')
 const folder = resolve('dist', id + '-' + version)
+const images = ['images/cover.png', 'images/light.png', 'images/dark.png']
+const media = [cover, ...screenshots]
+if (media.length !== images.length ||
+    media.some((item, i) => item.path !== images[i] || !item.alt?.trim()))
+  throw Error('Expected the release cover and screenshots with alt text')
 const files = [
+  ...images,
   'LICENSE',
   'README.md',
   'orca-plugin.json',
@@ -23,9 +29,9 @@ const files = [
   'src/protocol.ts',
   'src/worker.ts',
 ]
-mkdirSync(join(folder, 'src'), { recursive: true })
+for (const dir of ['src', 'images']) mkdirSync(join(folder, dir), { recursive: true })
 for (const file of readdirSync(folder, { recursive: true })) {
-  if (file !== 'src' && !files.includes(file.replaceAll('\\', '/')))
+  if (file !== 'src' && file !== 'images' && !files.includes(file.replaceAll('\\', '/')))
     throw Error('Unexpected staging file: ' + file)
 }
 for (const file of files) copyFileSync(file, join(folder, file))
@@ -35,7 +41,7 @@ execFileSync('tar', ['-a', '-cf', archive, ...files], { cwd: folder })
 const zip = readFileSync(archive)
 if (zip.toString('ascii', 0, 2) !== 'PK') throw Error('Use bsdtar with ZIP support')
 for (const file of files) {
-  const content = execFileSync('tar', ['-xOf', archive, file])
+  const content = execFileSync('tar', ['-xOf', archive, file], { maxBuffer: 2 * 1024 * 1024 })
   if (!content.equals(readFileSync(file))) throw Error('Archive mismatch: ' + file)
 }
 const digest = createHash('sha256').update(zip).digest('hex')

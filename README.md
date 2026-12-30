@@ -1,10 +1,32 @@
 # Git Timeline for Orca
 
+![Git Timeline in Orca with three local changes above a color-coded graph of branches, merges and tags.](images/cover.png)
+
 在 Orca **右侧栏 → Git Timeline** 查看本地工作区的更改、分支和提交图。单击提交查看说明、父提交和变更文件。默认中文，面板跟随 Orca 的明暗主题。
 
 A read-only Git graph for local workspaces. Open **Git Timeline** in the right sidebar and select **EN** to switch to English. Browse branches, inspect merges and copy commit hashes without leaving Orca.
 
 Orca 1.4.326 的公开插件 API 只能新增右栏标签，`sidebarCards` 尚未开放，无法在原生源代码管理的更改列表下嵌入视图。本插件在独立标签内把分支和可折叠更改列表放在上方，时间线紧贴下方。不会修改原生界面。暂存、提交及远端同步请使用 Orca 的源代码管理。
+
+## Screenshots · 界面预览
+
+Each pair shows two states of the same panel using a fictional repository. 每组图片展示同一面板的两种状态，演示仓库及作者均为虚构。
+
+**Light · 工作区更改与分支筛选**
+
+Review staged and unstaged changes, then select a branch to inspect its history.
+
+![Light theme showing modified, staged and untracked files alongside a commit selected on the routes branch.](images/light.png)
+
+**Dark · 合并提交详情**
+
+Follow the graph across branches and tags. Select a merge to see both parents and the files changed relative to the first parent.
+
+![Dark theme showing all refs alongside a selected merge with two parents and two added files.](images/dark.png)
+
+## v1.0.2
+
+This patch adds the cover and screenshots to the Orca listing, README and ZIP. Runtime code and permissions are unchanged. 本版仅更新展示素材、说明和打包配置，插件功能和权限与 v1.0.1 一致。
 
 ## 安装与验证
 
@@ -12,7 +34,7 @@ Orca 1.4.326 的公开插件 API 只能新增右栏标签，`sidebarCards` 尚�
 
 ### 下载 ZIP
 
-1. 从 [GitHub Releases](https://github.com/CatAnnn/orca-git-timeline/releases/tag/v1.0.1) 下载 `git-timeline-1.0.1.zip` 和 `SHA256SUMS`。在下载目录用 PowerShell 运行 `Get-FileHash .\git-timeline-1.0.1.zip -Algorithm SHA256` 比对摘要，或使用 `sha256sum -c SHA256SUMS`。解压并进入包含 `orca-plugin.json` 的目录。
+1. 从 [GitHub Releases](https://github.com/CatAnnn/orca-git-timeline/releases/tag/v1.0.2) 下载 `git-timeline-1.0.2.zip` 和 `SHA256SUMS`。在下载目录用 PowerShell 运行 `Get-FileHash .\git-timeline-1.0.2.zip -Algorithm SHA256` 比对摘要，或使用 `sha256sum -c SHA256SUMS`。解压并进入包含 `orca-plugin.json` 的目录。
 2. 先检查清单、代码和授权，再从该目录执行下列命令。
 
 ```sh
@@ -26,14 +48,14 @@ orca plugin install . --json
 也可以从发布者 CatAnnn 的 GitHub 仓库直接安装。两种安装方式任选一种即可。
 
 ```sh
-orca plugin install CatAnnn/orca-git-timeline@v1.0.1 --json
+orca plugin install CatAnnn/orca-git-timeline@v1.0.2 --json
 ```
 
 ### 授权与核对
 
 如果出现 `approval_required`，确认来源、内容和权限可信后，由本人执行该次输出的 `error.data.command`。文件发生变化后请重新核对授权。若插件系统关闭，请自行决定是否在 Settings → Plugins 启用。
 
-用 `orca plugin list --json` 确认版本为 1.0.1。打开本机 Git 工作区，点击右侧栏 Git Timeline 图标。用 `git log -1 --oneline` 核对当前提交。普通父目录不会自动扫描子仓库，请选择目标仓库或其内部目录。
+用 `orca plugin list --json` 确认版本为 1.0.2。打开本机 Git 工作区，点击右侧栏 Git Timeline 图标。用 `git log -1 --oneline` 核对当前提交。普通父目录不会自动扫描子仓库，请选择目标仓库或其内部目录。
 
 ## 操作
 
@@ -60,12 +82,12 @@ npm run typecheck
 npm test
 npm run preview
 npm run package
-orca plugin validate dist/git-timeline-1.0.1 --json
-orca plugin check dist/git-timeline-1.0.1 --json
-orca plugin inspect dist/git-timeline-1.0.1 --json
+orca plugin validate dist/git-timeline-1.0.2 --json
+orca plugin check dist/git-timeline-1.0.2 --json
+orca plugin inspect dist/git-timeline-1.0.2 --json
 ```
 
-测试仅在临时合成仓库中构造提交和工作树。离线预览以模拟的 Orca 上下文连接真实 worker 和 HTML 面板，在 `preview/` 生成截图。Orca 的 `plugin check` 不实际渲染 HTML 面板，预览不能替代授权后在 Orca 内的验证。安装目录和压缩包位于 `dist/`，按白名单只包含清单、说明、许可证和运行所需源码。
+测试仅在临时合成仓库中构造提交和工作树。离线预览以模拟的 Orca 上下文连接真实 worker 和 HTML 面板，在 `preview/` 生成截图。Orca 的 `plugin check` 不实际渲染 HTML 面板，预览不能替代授权后在 Orca 内的验证。安装目录和压缩包位于 `dist/`，按白名单只包含清单、说明、展示图片、许可证和运行所需源码。
 
 ## 许可证
 

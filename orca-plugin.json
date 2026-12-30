@@ -2,10 +2,26 @@
   "manifestVersion": 2,
   "id": "git-timeline",
   "name": "Git Timeline",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publisher": "catannn",
   "license": "MIT",
   "description": "只读 Git 提交图、分支与工作区更改。Browse history, merges, refs and changed files in the sidebar.",
+  "cover": {
+    "path": "images/cover.png",
+    "alt": "Git Timeline in Orca with three local changes above a color-coded graph of branches, merges and tags."
+  },
+  "screenshots": [
+    {
+      "path": "images/light.png",
+      "alt": "Light theme showing modified, staged and untracked files alongside a commit selected on the routes branch.",
+      "caption": "Review local changes and follow a single branch."
+    },
+    {
+      "path": "images/dark.png",
+      "alt": "Dark theme showing all refs alongside a selected merge with two parents and two added files.",
+      "caption": "Trace a merge and see what changed from its first parent."
+    }
+  ],
   "engines": { "orca": ">=1.4.326" },
   "execution": "trusted-worker",
   "pluginApi": 1,
